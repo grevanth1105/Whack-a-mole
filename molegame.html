@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f0f0f0; margin: 0; padding: 20px; }
+        .stats { display: flex; justify-content: center; gap: 40px; margin-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 80px); gap: 10px; justify-content: center; }
+        .hole { width: 80px; height: 80px; background: #795548; border-radius: 50%; cursor: pointer; border: 3px solid #5d4037; }
+        .mole { background: #ff5722 !important; border: 4px solid #fff; box-sizing: border-box; }
+        #score, #timer { font-size: 24px; color: #e91e63; font-weight: bold; }
+        #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); color: white; flex-direction: column; justify-content: center; align-items: center; z-index: 10; }
+        button { padding: 10px 20px; font-size: 18px; cursor: pointer; background: #2ecc71; border: none; color: white; border-radius: 5px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h3>G. Revanth Kumar</h3>
+    <h3>AV.SC.U4AIE23111</h3>
+    
+    <div class="stats">
+        <p>Score: <span id="score">0</span></p>
+        <p>Time: <span id="timer">60</span>s</p>
+    </div>
+
+    <div class="grid" id="grid">
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+        <div class="hole" onclick="hit(this)"></div>
+    </div>
+
+    <div id="overlay">
+        <h1>GAME OVER!</h1>
+        <p id="finalScore"></p>
+        <button onclick="startGame()">Play Again</button>
+    </div>
+
+    <script>
+        let score = 0;
+        let timeLeft = 60;
+        let gameInterval;
+        let moleInterval;
+
+        function startGame() {
+            score = 0;
+            timeLeft = 60;
+            document.getElementById('score').innerText = score;
+            document.getElementById('timer').innerText = timeLeft;
+            document.getElementById('overlay').style.display = 'none';
+            
+            clearInterval(gameInterval);
+            clearInterval(moleInterval);
+
+            moleInterval = setInterval(move, 500);
+            gameInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = timeLeft;
+                if (timeLeft <= 0) endGame();
+            }, 1000);
+        }
+
+        function move() {
+            const holes = document.querySelectorAll('.hole');
+            holes.forEach(h => h.classList.remove('mole'));
+            holes[Math.floor(Math.random() * holes.length)].classList.add('mole');
+        }
+
+        function hit(el) {
+            if (el.classList.contains('mole') && timeLeft > 0) {
+                score++;
+                document.getElementById('score').innerText = score;
+                el.classList.remove('mole');
+            }
+        }
+
+        function endGame() {
+            clearInterval(gameInterval);
+            clearInterval(moleInterval);
+            document.getElementById('overlay').style.display = 'flex';
+            document.getElementById('finalScore').innerText = "Final Score: " + score;
+        }
+
+        startGame();
+    </script>
+</body>
+</html>
